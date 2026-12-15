@@ -1,35 +1,29 @@
 package com.ticketing.api.consumer;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ticketing.api.dto.BookingEvent;
-import com.ticketing.domain.booking.BookingStatus;
-import com.ticketing.domain.booking.repository.BookingRepository;
+import com.ticketing.api.service.BookingProcessor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 @Component
 @RequiredArgsConstructor
 @Slf4j
 public class BookingDlqConsumer {
-
-    private final BookingRepository bookingRepository;
-    private final ObjectMapper objectMapper;
+    private final BookingProcessor processor;
+    private final ObjectMapper mapper;
 
     @KafkaListener(topics = "booking-created.DLQ", groupId = "dlq-processor")
-    @Transactional
-    public void consumeDlq(String message) {
+    public void consumeDlq(String message, Acknowledgment ack) {
         try {
-            BookingEvent event = objectMapper.readValue(message, BookingEvent.class);
-            log.error("[DLQ ALERT] Manual intervention required: bookingId={}, userId={}, eventId={}",
-                    event.getBookingId(), event.getUserId(), event.getEventId());
-
-            bookingRepository.updateStatus(event.getBookingId(), BookingStatus.FAILED);
-
-        } catch (Exception e) {
-            log.error("Failed to process DLQ message: {}", message, e);
+            processor.fail(mapper.readValue(message, BookingEvent.class));
+        } catch (JsonProcessingException | IllegalArgumentException | java.util.NoSuchElementException invalid) {
+            log.error("Cannot associate DLQ record with a booking. Inspect retained DLQ record.", invalid);
         }
+        ack.acknowledge();
     }
 }

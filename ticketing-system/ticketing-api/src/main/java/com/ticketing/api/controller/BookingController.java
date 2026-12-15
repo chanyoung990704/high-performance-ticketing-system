@@ -15,8 +15,10 @@ public class BookingController {
     private final BookingService bookingService;
 
     @PostMapping
-    public BookingResponse createBooking(@RequestParam Long userId, @RequestBody BookingRequest request) {
-        return bookingService.createBooking(userId, request);
+    @ResponseStatus(org.springframework.http.HttpStatus.ACCEPTED)
+    public BookingResponse createBooking(@RequestParam Long userId, @RequestBody BookingRequest request,
+            @RequestHeader(value = "Idempotency-Key", required = false) String key) {
+        return bookingService.createBooking(userId, request, key);
     }
 
     @GetMapping("/{bookingId}")

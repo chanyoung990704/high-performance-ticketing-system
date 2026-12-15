@@ -1,0 +1,4 @@
+event,pool,gated,requests,confirmed,remaining,elapsedMs,httpP95Ms,httpP99Ms,queueP99Ms,meanAcquireMs,peakPending,timeouts,rowWaits,rowWaitMs,peakActive
+1,10,false,500,500,0,6220,1846.780,2391.976,0.000,964.222,90,0,499,43571,10
+2,10,true,500,500,0,4989,1372.757,1766.485,594.932,705.523,89,0,498,37116,10
+3,10,true,10000,10000,0,67890,937.100,1105.141,788.643,245.552,90,0,9924,439217,10

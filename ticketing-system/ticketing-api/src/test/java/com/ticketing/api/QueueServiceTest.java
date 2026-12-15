@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest
+@SpringBootTest(properties = "ticket.queue.automatic=false")
 class QueueServiceTest {
 
     @Autowired
@@ -26,11 +26,29 @@ class QueueServiceTest {
     @Autowired
     private StringRedisTemplate redisTemplate;
 
-    private final Long eventId = 1L;
+    private Long eventId;
 
     @BeforeEach
-    void cleanUp() {
-        redisTemplate.getConnectionFactory().getConnection().flushAll();
+    void newEvent() {
+        eventId = -System.nanoTime();
+    }
+
+    @Test
+    void onlyOneWorkerCanConsumeTheGrant() {
+        queueService.enterQueue(eventId, 1L);
+        queueService.processQueue(eventId, 1);
+        long winners = java.util.stream.IntStream.range(0, 20).parallel()
+                .filter(i -> queueService.consumeAdmission(eventId, 1L)).count();
+        assertThat(winners).isEqualTo(1);
+    }
+
+    @Test
+    void concurrentPumpsShareOneBudget() {
+        for (long i = 1; i <= 20; i++) queueService.enterQueue(eventId, i);
+        java.util.stream.IntStream.range(0, 4).parallel()
+                .forEach(i -> queueService.processQueue(eventId, 10));
+        assertThat(redisTemplate.opsForZSet().size("admitted:" + eventId)).isEqualTo(10);
+        assertThat(redisTemplate.opsForZSet().size("queue:" + eventId)).isEqualTo(10);
     }
 
     @Test

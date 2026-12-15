@@ -21,9 +21,20 @@ public class GlobalExceptionHandler {
                 .body(ErrorResponse.of("SOLD_OUT", e.getMessage()));
     }
 
+    @ExceptionHandler({org.springframework.web.bind.MissingRequestHeaderException.class,
+            org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class})
+    public ResponseEntity<ErrorResponse> malformedParameter(Exception e) {
+        return ResponseEntity.badRequest().body(ErrorResponse.of("INVALID_REQUEST", "요청 헤더와 파라미터를 확인하세요."));
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> invalidRequest(IllegalArgumentException e) {
+        return ResponseEntity.badRequest().body(ErrorResponse.of("INVALID_REQUEST", e.getMessage()));
+    }
+
     @ExceptionHandler(DuplicateBookingException.class)
     public ResponseEntity<ErrorResponse> handleDuplicateBooking(DuplicateBookingException e) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+        return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(ErrorResponse.of("DUPLICATE_BOOKING", e.getMessage()));
     }
 

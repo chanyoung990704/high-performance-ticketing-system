@@ -30,12 +30,13 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+@SpringBootTest(properties = "ticket.queue.automatic=false")
 @AutoConfigureMockMvc
 @Transactional
 class ApiIntegrationTest {
 
     @Autowired private MockMvc mockMvc;
+    @Autowired private jakarta.persistence.EntityManager entityManager;
     @Autowired private ObjectMapper objectMapper;
     @Autowired private QueueService queueService;
     @Autowired private EventRepository eventRepository;
@@ -50,7 +51,6 @@ class ApiIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        redisTemplate.getConnectionFactory().getConnection().flushAll();
         
         Event event = eventRepository.save(new Event("테스트 공연", LocalDateTime.now().plusDays(1), "고척돔", EventStatus.OPEN));
         eventId = event.getId();
@@ -58,7 +58,6 @@ class ApiIntegrationTest {
         SeatGrade seatGrade = seatGradeRepository.save(new SeatGrade(event, "VIP", 150000, 10));
         gradeId = seatGrade.getId();
         
-        queueService.setStock(eventId, gradeId, 10);
     }
 
     @Test
@@ -106,30 +105,28 @@ class ApiIntegrationTest {
         // 2. 관리자/스케줄러에 의해 승인 처리 (테스트를 위해 직접 호출)
         queueService.processQueue(eventId, 1);
         
-        // 디버깅: 입장 허가 여부 직접 확인
-        boolean admitted = queueService.isAdmitted(eventId, userId);
-        System.out.println(">>> User admitted: " + admitted);
-        System.out.println(">>> Event ID: " + eventId + ", User ID: " + userId);
-        
-        // 3. 예매 시도
-        String json = String.format("{\"eventId\": %d, \"gradeId\": %d}", eventId, gradeId);
-        mockMvc.perform(post("/api/v1/bookings")
-                .param("userId", String.valueOf(userId))
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json))
-                .andDo(org.springframework.test.web.servlet.result.MockMvcResultHandlers.print())
+        String json = objectMapper.writeValueAsString(new BookingRequest(userId, eventId, gradeId));
+        var result = mockMvc.perform(post("/api/v1/bookings")
+                .param("userId", userId.toString())
+                .header("Idempotency-Key", "retry-1")
+                .contentType(MediaType.APPLICATION_JSON).content(json))
+                .andExpect(status().isAccepted())
+                .andExpect(jsonPath("$.status").value("PENDING"))
+                .andReturn();
+        long id = objectMapper.readTree(result.getResponse().getContentAsString()).get("bookingId").asLong();
+        mockMvc.perform(get("/api/v1/bookings/{id}",id))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("PENDING"));
-                
-        // 4. 예매 결과 조회
-        // 이 부분은 bookingId를 가져와야 하므로 실제 응답을 파싱하거나 Service로 검증
+                .andExpect(jsonPath("$.status").value("PENDING"))
+                .andExpect(jsonPath("$.seatGradeId").value(gradeId.intValue()));
+        assertThat(queueService.isAdmitted(eventId, userId)).isFalse();
     }
 
     @Test
     @DisplayName("5. 매진 시 예매 시도 (409 Conflict) 테스트")
     void soldOutTest() throws Exception {
         // 1. 재고를 0으로 설정
-        queueService.setStock(eventId, gradeId, 0);
+        for (int i = 0; i < 10; i++) seatGradeRepository.decreaseRemainCount(gradeId);
+        entityManager.clear();
         queueService.enterQueue(eventId, userId);
         queueService.processQueue(eventId, 1);
 
