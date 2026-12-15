@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="예매 처리 흐름" id="booking">
+    <mxGraphModel pageWidth="1120" pageHeight="478" grid="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=36;strokeWidth=1.6;strokeColor=none;fillColor=#F3F6FA;" vertex="1" value="">
+          <mxGeometry x="16" y="15" width="222" height="448" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=36;strokeWidth=1.6;strokeColor=none;fillColor=#EFF5FF;" vertex="1" value="">
+          <mxGeometry x="288" y="15" width="816" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=36;strokeWidth=1.6;strokeColor=none;fillColor=#EAF8F4;" vertex="1" value="">
+          <mxGeometry x="288" y="255" width="584" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=1.6;strokeColor=#BDCCDC;fillColor=white;" vertex="1" value="">
+          <mxGeometry x="32" y="31" width="190" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij48ZyBjb2xvcj0iIzYxNzU4QyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjE3NThDIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxOCIgY3k9IjEwIiByPSI2Ii8+PHBhdGggZD0iTTYgMzF2LTNhMTIgMTAgMCAwIDEgMjQgMHYzTTUgMTBhNSA1IDAgMCAwIDAgOU0zMSAxMGE1IDUgMCAwIDEgMCA5Ii8+PC9nPjwvc3ZnPg==;" vertex="1" value="">
+          <mxGeometry x="48.0" y="56.0" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=20;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="사용자">
+          <mxGeometry x="74.0" y="43.0" width="140" height="32.0" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=16;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="예매 대기 신청">
+          <mxGeometry x="66.5" y="75.2" width="155" height="25.6" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=1.6;strokeColor=#BDCCDC;fillColor=white;" vertex="1" value="">
+          <mxGeometry x="32" y="166" width="190" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij48ZyBjb2xvcj0iI0QwM0QzRCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDAzRDNEIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIHN0cm9rZT0ibm9uZSIgZD0iTTEgMTAgMTggMyAzNSAxMCAxOCAxN1pNMSAxOCA3IDE1LjUgMTggMjAgMjkgMTUuNSAzNSAxOCAxOCAyNVpNMSAyNiA3IDIzLjUgMTggMjggMjkgMjMuNSAzNSAyNiAxOCAzM1oiLz48L2c+PC9zdmc+;" vertex="1" value="">
+          <mxGeometry x="48.0" y="191.0" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=20;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="Redis">
+          <mxGeometry x="74.0" y="178.0" width="140" height="32.0" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=16;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="대기열 · 입장 제어">
+          <mxGeometry x="66.5" y="210.2" width="155" height="25.6" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=1.6;strokeColor=#BDCCDC;fillColor=white;" vertex="1" value="">
+          <mxGeometry x="32" y="330" width="190" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij48ZyBjb2xvcj0iIzMwODM0NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzA4MzQ1IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI1IiB3aWR0aD0iMzAiIGhlaWdodD0iMjYiIHJ4PSI0Ii8+PHBhdGggZD0iTTMgMTJoMzBNMTMgMTdsLTUgNCA1IDRtMTAtOCA1IDQtNSA0bS0zLTktNCAxMCIvPjwvZz48L3N2Zz4=;" vertex="1" value="">
+          <mxGeometry x="48.0" y="355.0" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=20;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="예매 API">
+          <mxGeometry x="74.0" y="342.0" width="140" height="32.0" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=16;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="Spring Boot">
+          <mxGeometry x="66.5" y="374.2" width="155" height="25.6" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2.6;strokeColor=#61758C;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="127" y="116" as="sourcePoint" />
+            <mxPoint x="127" y="163" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2.6;strokeColor=#61758C;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="127" y="251" as="sourcePoint" />
+            <mxPoint x="127" y="327" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=1.6;strokeColor=none;fillColor=#F3F6FA;" vertex="1" value="">
+          <mxGeometry x="69" y="273" width="116" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=16;fontColor=#425673;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="입장 승인">
+          <mxGeometry x="47.0" y="275.2" width="160" height="25.6" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeWidth=1.6;strokeColor=none;fillColor=#2463C5;" vertex="1" value="">
+          <mxGeometry x="312" y="32" width="60" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=17;fontColor=white;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="기본">
+          <mxGeometry x="312.0" y="34.4" width="60" height="27.200000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="text;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=21;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="MySQL에 먼저 접수">
+          <mxGeometry x="387" y="31.2" width="290" height="33.6" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeWidth=1.6;strokeColor=none;fillColor=#007D70;" vertex="1" value="">
+          <mxGeometry x="312" y="272" width="60" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=17;fontColor=white;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="비교">
+          <mxGeometry x="312.0" y="274.4" width="60" height="27.200000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="text;whiteSpace=nowrap;align=left;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=21;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="Kafka에 먼저 접수">
+          <mxGeometry x="387" y="271.2" width="290" height="33.6" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=1.6;strokeColor=#91B4EB;fillColor=white;" vertex="1" value="">
+          <mxGeometry x="312" y="75" width="164" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij48ZyBjb2xvcj0iIzI0NjNDNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ2M0M1IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSI4IiByeD0iMTMiIHJ5PSI1Ii8+PHBhdGggZD0iTTUgOHYyMGExMyA1IDAgMCAwIDI2IDBWOE01IDE4YTEzIDUgMCAwIDAgMjYgMCIvPjwvZz48L3N2Zz4=;" vertex="1" value="">
+          <mxGeometry x="378.0" y="88.0" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=20;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="MySQL">
+          <mxGeometry x="312.0" y="126.0" width="164" height="32.0" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=16.5;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="예약 + Outbox">
+          <mxGeometry x="312.0" y="159.8" width="164" height="26.400000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=1.6;strokeColor=#91B4EB;fillColor=white;" vertex="1" value="">
+          <mxGeometry x="513" y="75" width="164" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij48ZyBjb2xvcj0iIzI0NjNDNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ2M0M1IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI1IiB3aWR0aD0iMjEiIGhlaWdodD0iMjYiIHJ4PSIzIi8+PHBhdGggZD0iTTkgMTJoOU05IDE4aDZNOSAyNGg2TTE5IDIxaDE1bS01LTUgNSA1LTUgNSIvPjwvZz48L3N2Zz4=;" vertex="1" value="">
+          <mxGeometry x="579.0" y="88.0" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=20;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="Outbox Relay">
+          <mxGeometry x="513.0" y="126.0" width="164" height="32.0" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=16.5;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="메시지 발행">
+          <mxGeometry x="513.0" y="159.8" width="164" height="26.400000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=1.6;strokeColor=#91B4EB;fillColor=white;" vertex="1" value="">
+          <mxGeometry x="714" y="75" width="164" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij48ZyBjb2xvcj0iIzI0NjNDNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ2M0M1IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjE4IiByPSI1Ii8+PGNpcmNsZSBjeD0iMTEiIGN5PSI0IiByPSIzIi8+PGNpcmNsZSBjeD0iMTEiIGN5PSIzMiIgcj0iMyIvPjxjaXJjbGUgY3g9IjI3IiBjeT0iMTAiIHI9IjMiLz48Y2lyY2xlIGN4PSIyNyIgY3k9IjI2IiByPSIzIi8+PHBhdGggZD0iTTExIDd2Nm0wIDEwdjZtNC0xMyA5LTVtLTkgOSA5IDUiLz48L2c+PC9zdmc+;" vertex="1" value="">
+          <mxGeometry x="780.0" y="88.0" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=20;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="Kafka">
+          <mxGeometry x="714.0" y="126.0" width="164" height="32.0" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=16.5;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="예약 이벤트">
+          <mxGeometry x="714.0" y="159.8" width="164" height="26.400000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=1.6;strokeColor=#91B4EB;fillColor=white;" vertex="1" value="">
+          <mxGeometry x="915" y="75" width="164" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij48ZyBjb2xvcj0iIzI0NjNDNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ2M0M1IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHJ4PSI5Ii8+PHBhdGggZD0iTTEwIDE4bDYgNiAxMS0xMiIvPjwvZz48L3N2Zz4=;" vertex="1" value="">
+          <mxGeometry x="981.0" y="88.0" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=20;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="Consumer">
+          <mxGeometry x="915.0" y="126.0" width="164" height="32.0" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=16.5;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="중복 확인">
+          <mxGeometry x="915.0" y="159.8" width="164" height="26.400000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2.6;strokeColor=#2463C5;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="477" y="137" as="sourcePoint" />
+            <mxPoint x="510" y="137" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="44" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2.6;strokeColor=#2463C5;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="678" y="137" as="sourcePoint" />
+            <mxPoint x="711" y="137" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="45" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2.6;strokeColor=#2463C5;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="879" y="137" as="sourcePoint" />
+            <mxPoint x="912" y="137" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2.6;strokeColor=#2463C5;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="222" y="372" as="sourcePoint" />
+            <mxPoint x="309" y="137" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="263" y="372" />
+              <mxPoint x="263" y="137" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="47" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2.6;strokeColor=#007D70;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="263" y="372" as="sourcePoint" />
+            <mxPoint x="340" y="372" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="48" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=1.6;strokeColor=#74BAAC;fillColor=white;" vertex="1" value="">
+          <mxGeometry x="343" y="310" width="200" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij48ZyBjb2xvcj0iIzAwN0Q3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA3RDcwIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjE4IiByPSI1Ii8+PGNpcmNsZSBjeD0iMTEiIGN5PSI0IiByPSIzIi8+PGNpcmNsZSBjeD0iMTEiIGN5PSIzMiIgcj0iMyIvPjxjaXJjbGUgY3g9IjI3IiBjeT0iMTAiIHI9IjMiLz48Y2lyY2xlIGN4PSIyNyIgY3k9IjI2IiByPSIzIi8+PHBhdGggZD0iTTExIDd2Nm0wIDEwdjZtNC0xMyA5LTVtLTkgOSA5IDUiLz48L2c+PC9zdmc+;" vertex="1" value="">
+          <mxGeometry x="427.0" y="323.0" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="50" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=20;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="Kafka">
+          <mxGeometry x="343.0" y="361.0" width="200" height="32.0" as="geometry" />
+        </mxCell>
+        <mxCell id="51" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=16.5;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="예약 요청 접수">
+          <mxGeometry x="343.0" y="394.8" width="200" height="26.400000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=1.6;strokeColor=#74BAAC;fillColor=white;" vertex="1" value="">
+          <mxGeometry x="622" y="310" width="200" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="53" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij48ZyBjb2xvcj0iIzAwN0Q3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA3RDcwIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHJ4PSI5Ii8+PHBhdGggZD0iTTEwIDE4bDYgNiAxMS0xMiIvPjwvZz48L3N2Zz4=;" vertex="1" value="">
+          <mxGeometry x="706.0" y="323.0" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="54" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=20;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="Consumer">
+          <mxGeometry x="622.0" y="361.0" width="200" height="32.0" as="geometry" />
+        </mxCell>
+        <mxCell id="55" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=16.5;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="예약 생성 · 중복 확인">
+          <mxGeometry x="622.0" y="394.8" width="200" height="26.400000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="56" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2.6;strokeColor=#007D70;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="545" y="372" as="sourcePoint" />
+            <mxPoint x="619" y="372" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="57" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2.6;strokeColor=#007D70;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="823" y="372" as="sourcePoint" />
+            <mxPoint x="899" y="372" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="58" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=28;strokeWidth=2;strokeColor=#768BA6;fillColor=#F7F9FC;" vertex="1" value="">
+          <mxGeometry x="902" y="291" width="190" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="59" parent="1" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij48ZyBjb2xvcj0iIzE0Mjc0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQyNzQwIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSI4IiByeD0iMTMiIHJ5PSI1Ii8+PHBhdGggZD0iTTUgOHYyMGExMyA1IDAgMCAwIDI2IDBWOE01IDE4YTEzIDUgMCAwIDAgMjYgMCIvPjwvZz48L3N2Zz4=;" vertex="1" value="">
+          <mxGeometry x="980.0" y="306.0" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="60" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=21;fontColor=#142740;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" value="MySQL">
+          <mxGeometry x="917.0" y="345.2" width="160" height="33.6" as="geometry" />
+        </mxCell>
+        <mxCell id="61" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=17;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="Inbox · 재고 차감">
+          <mxGeometry x="917.0" y="381.4" width="160" height="27.200000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="62" parent="1" style="text;whiteSpace=nowrap;align=center;verticalAlign=middle;fontFamily=Noto Sans CJK KR;fontSize=17;fontColor=#425673;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" value="예약 확정 또는 취소">
+          <mxGeometry x="917.0" y="407.4" width="160" height="27.200000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="63" parent="1" edge="1" style="endArrow=block;endFill=1;strokeWidth=2.6;strokeColor=#2463C5;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="997" y="200" as="sourcePoint" />
+            <mxPoint x="997" y="288" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
