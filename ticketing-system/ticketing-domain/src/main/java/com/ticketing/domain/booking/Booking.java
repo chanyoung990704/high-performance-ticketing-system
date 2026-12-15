@@ -24,6 +24,12 @@ public class Booking {
     @Column(nullable = false)
     private Long userId;
 
+    @Column(nullable = false)
+    private Long eventId;
+
+    @Column(length = 64)
+    private String requestKey;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "seat_grade_id", nullable = false)
     private SeatGrade seatGrade;
@@ -40,8 +46,14 @@ public class Booking {
     private LocalDateTime bookedAt;
 
     public Booking(Long userId, SeatGrade seatGrade, BookingStatus status, int price) {
+        this(userId, seatGrade, status, price, null);
+    }
+
+    public Booking(Long userId, SeatGrade seatGrade, BookingStatus status, int price, String requestKey) {
+        this.requestKey = requestKey;
         this.userId = userId;
         this.seatGrade = seatGrade;
+        this.eventId = seatGrade.getEvent().getId();
         this.status = status;
         this.price = price;
     }

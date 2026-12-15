@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -16,10 +15,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+@SpringBootTest(properties = "ticket.queue.automatic=false")
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import(TestRedisConfig.class)
 public class RedisResilienceTest {
 
     @Autowired
@@ -35,7 +33,7 @@ public class RedisResilienceTest {
     @DisplayName("시나리오 5: 오래된 대기열 사용자 자동 정리 검증")
     void testQueueCleanup() {
         // Given: 1시간 전 데이터를 대기열에 직접 삽입
-        Long eventId = 1L;
+        Long eventId = -System.nanoTime();
         String queueKey = "queue:" + eventId;
         double oldScore = System.currentTimeMillis() - (60 * 60 * 1000L); // 1시간 전
         

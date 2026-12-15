@@ -43,7 +43,7 @@ spring:
       linger-ms: 5
       buffer-memory: 33554432
       compression-type: snappy
-      acks: 1
+      acks: all
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
     listener:

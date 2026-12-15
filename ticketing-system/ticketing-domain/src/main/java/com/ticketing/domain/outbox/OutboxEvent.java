@@ -40,13 +40,18 @@ public class OutboxEvent {
         this.updatedAt = LocalDateTime.now();
     }
 
-    public void markAsSent() {
-        this.status = OutboxStatus.SENT;
-        this.updatedAt = LocalDateTime.now();
+    private int attempts;
+    private LocalDateTime nextAttemptAt;
+
+    public void claim(LocalDateTime now) {
+        attempts++;
+        updatedAt = now;
+        nextAttemptAt = now.plusMinutes(2);
     }
 
-    public void markAsFailed() {
-        this.status = OutboxStatus.FAIL;
-        this.updatedAt = LocalDateTime.now();
+    public void complete(boolean sent) {
+        status = sent ? OutboxStatus.SENT : OutboxStatus.FAIL;
+        updatedAt = LocalDateTime.now();
+        nextAttemptAt = sent ? null : updatedAt.plusSeconds(Math.min(60, 1L << Math.min(6, attempts - 1)));
     }
 }

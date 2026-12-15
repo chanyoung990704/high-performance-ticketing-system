@@ -1,16 +1,21 @@
 package com.ticketing.domain.booking.repository;
 
 import com.ticketing.domain.booking.Booking;
-import org.springframework.data.jpa.repository.JpaRepository;
-
 import com.ticketing.domain.booking.BookingStatus;
-import org.springframework.data.jpa.repository.Modifying;
-import org.springframework.data.jpa.repository.Query;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
+import java.util.Optional;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
+    Optional<Booking> findByUserIdAndRequestKey(Long userId, String requestKey);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select b from Booking b where b.id = :id")
+    Optional<Booking> lockById(@Param("id") Long id);
 
     @Modifying
-    @Query("UPDATE Booking b SET b.status = :status WHERE b.id = :bookingId")
-    void updateStatus(@Param("bookingId") Long bookingId, @Param("status") BookingStatus status);
+    @Query("update Booking b set b.status = :status where b.id = :id and b.status = :expected")
+    int transition(@Param("id") Long id, @Param("expected") BookingStatus expected,
+                   @Param("status") BookingStatus status);
 }

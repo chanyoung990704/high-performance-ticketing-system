@@ -38,4 +38,12 @@ public class KafkaTopicConfig {
                 .replicas(1)
                 .build();
     }
+
+    @Bean
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name="ticket.kafka-first.enabled", havingValue="true")
+    public org.springframework.kafka.core.KafkaAdmin.NewTopics commandTopics() {
+        return new org.springframework.kafka.core.KafkaAdmin.NewTopics(
+                TopicBuilder.name("reservation-command").partitions(9).replicas(1).build(),
+                TopicBuilder.name("reservation-command.DLQ").partitions(1).replicas(1).build());
+    }
 }
